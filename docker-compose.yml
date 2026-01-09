@@ -1,0 +1,73 @@
+services:
+  psql_bp:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - psql_volume_bp:/var/lib/postgresql
+
+  otel-collector:
+    image: otel/opentelemetry-collector
+    environment:
+      NEW_RELIC_API_KEY: ${NEW_RELIC_API_KEY}
+      NEW_RELIC_OTLP_ENDPOINT: ${NEW_RELIC_OTLP_ENDPOINT}
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml
+    ports:
+      - 1888:1888 # pprof extension
+      - 8888:8888 # Prometheus metrics exposed by the Collector
+      - 8889:8889 # Prometheus exporter metrics
+      - 13133:13133 # health_check extension
+      - 4317:4317 # OTLP gRPC receiver
+      - 4318:4318 # OTLP http receiver
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    ports:
+      - 8025:8025
+      - 1025:1025
+    environment:
+      MP_MAX_MESSAGES: 5000
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  scalar-docs:
+    image: scalarapi/api-reference:latest
+    restart: unless-stopped
+    environment:
+      API_REFERENCE_CONFIG: |
+        {
+          "pageTitle": "Bodibly API Reference",
+          "layout": "modern",
+          "theme": "default"
+        }
+    volumes:
+      - ./docs/openapi/dist:/docs:ro
+    ports:
+      - 8081:8080
+    profiles:
+      - dev
+
+  openapi-tooling:
+    image: redocly/cli:latest
+    working_dir: /spec
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while true; do sleep 3600; done"]
+    volumes:
+      - ./docs/openapi:/spec
+    profiles:
+      - dev
+
+volumes:
+  psql_volume_bp:
+  grafana-storage:

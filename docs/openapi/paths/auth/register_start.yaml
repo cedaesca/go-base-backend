@@ -1,0 +1,20 @@
+post:
+  summary: Start a new user registration.
+  description: Sends an email OTP so the user can complete the registration
+    flow. The OTP expires after 10 minutes. If the email already exists no process happens.
+  operationId: startRegistration
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/auth.yaml#/StartRegistrationRequest
+  responses:
+    "202":
+      $ref: ../../components/responses/index.yaml#/Accepted
+    "400":
+      $ref: ../../components/responses/index.yaml#/ValidationError
+    "500":
+      $ref: ../../components/responses/index.yaml#/InternalServerError

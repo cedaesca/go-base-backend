@@ -1,0 +1,97 @@
+LoginRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      example: user@example.com
+    password:
+      type: string
+      minLength: 8
+      maxLength: 255
+      example: correct horse battery staple
+  required:
+    - email
+    - password
+
+RefreshAccessTokenRequest:
+  type: object
+  properties:
+    refresh_token:
+      type: string
+      description: Opaque refresh token returned by the login endpoint.
+      example: 74d1e5b4-84df-4c8f-8a0d-1c7ff8c5a7b2
+  required:
+    - refresh_token
+
+StartRegistrationRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      description: Email that should receive the OTP.
+      example: newuser@example.com
+  required:
+    - email
+
+CompleteRegistrationRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+    username:
+      type: string
+      minLength: 3
+      maxLength: 50
+    password:
+      type: string
+      minLength: 8
+      maxLength: 255
+    bio:
+      type: string
+      maxLength: 500
+    otp:
+      type: string
+      description: One-time password sent to the user's email.
+      minLength: 8
+      maxLength: 8
+  required:
+    - email
+    - username
+    - password
+    - otp
+
+AuthTokensPayload:
+  type: object
+  properties:
+    access_token:
+      type: string
+      description: JWT signed with the application's private key.
+    refresh_token:
+      type: string
+      description: Opaque token stored in the refresh token store.
+    token_type:
+      type: string
+      enum:
+        - Bearer
+      example: Bearer
+    expires_in:
+      type: integer
+      format: int64
+      description: Expiration time (seconds) for the access token.
+      example: 3600
+  required:
+    - access_token
+    - refresh_token
+    - token_type
+    - expires_in
+
+AuthTokensResponse:
+  type: object
+  properties:
+    data:
+      $ref: "#/AuthTokensPayload"
+  required:
+    - data

@@ -1,0 +1,22 @@
+User:
+  $ref: ./user.yaml#/User
+UserResponse:
+  $ref: ./user.yaml#/UserResponse
+LoginRequest:
+  $ref: ./auth.yaml#/LoginRequest
+RefreshAccessTokenRequest:
+  $ref: ./auth.yaml#/RefreshAccessTokenRequest
+StartRegistrationRequest:
+  $ref: ./auth.yaml#/StartRegistrationRequest
+CompleteRegistrationRequest:
+  $ref: ./auth.yaml#/CompleteRegistrationRequest
+AuthTokensPayload:
+  $ref: ./auth.yaml#/AuthTokensPayload
+AuthTokensResponse:
+  $ref: ./auth.yaml#/AuthTokensResponse
+EmptyResponse:
+  $ref: ./common.yaml#/EmptyResponse
+ErrorResponse:
+  $ref: ./common.yaml#/ErrorResponse
+ValidationErrorResponse:
+  $ref: ./common.yaml#/ValidationErrorResponse

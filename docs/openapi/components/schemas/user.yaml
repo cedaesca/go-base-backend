@@ -1,0 +1,40 @@
+User:
+  type: object
+  description: Public view of a Bodibly user profile.
+  properties:
+    id:
+      type: string
+      format: uuid
+    username:
+      type: string
+    email:
+      type: string
+      format: email
+    bio:
+      type: string
+    created_at:
+      type: string
+      format: date-time
+    updated_at:
+      type: string
+      format: date-time
+  required:
+    - id
+    - username
+    - email
+    - bio
+    - created_at
+    - updated_at
+
+UserResponse:
+  type: object
+  properties:
+    data:
+      type: object
+      properties:
+        user:
+          $ref: "#/User"
+      required:
+        - user
+  required:
+    - data

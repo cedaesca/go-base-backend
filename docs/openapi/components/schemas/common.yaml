@@ -1,0 +1,42 @@
+ErrorResponse:
+  type: object
+  description: Generic error envelope returned by the API.
+  properties:
+    message:
+      type: string
+      example: invalid request payload
+  required:
+    - message
+
+AuthenticationErrorResponse:
+  allOf:
+    - $ref: "#/ErrorResponse"
+    - type: object
+      description: Authentication-specific error details.
+      properties:
+        message:
+          type: string
+          description: Machine-readable failure reason (e.g., invalid_token).
+          example: invalid_token
+      required:
+        - message
+
+ValidationErrorResponse:
+  allOf:
+    - $ref: "#/ErrorResponse"
+    - type: object
+      properties:
+        errors:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            email: email must be a valid email address
+            password: password is required
+      required:
+        - errors
+  description: Detailed validation errors keyed by field name.
+
+EmptyResponse:
+  type: object
+  description: Empty envelope returned when no payload is necessary.

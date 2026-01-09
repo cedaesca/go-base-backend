@@ -1,0 +1,23 @@
+post:
+  summary: Authenticate with email and password.
+  description: >-
+    Validates the provided credentials and returns a short-lived access token
+    plus a refresh token that can be exchanged for new access tokens.
+  operationId: login
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/auth.yaml#/LoginRequest
+  responses:
+    "200":
+      $ref: ../../components/responses/index.yaml#/AuthTokensSuccess
+    "400":
+      $ref: ../../components/responses/index.yaml#/ValidationError
+    "401":
+      $ref: ../../components/responses/index.yaml#/Unauthorized
+    "500":
+      $ref: ../../components/responses/index.yaml#/InternalServerError

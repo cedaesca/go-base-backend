@@ -1,0 +1,4 @@
+Auth:
+  name: Auth
+  description: Endpoints responsible for authentication, registration, and
+    access token lifecycle management.

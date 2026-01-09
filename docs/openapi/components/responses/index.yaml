@@ -1,0 +1,61 @@
+AuthTokensSuccess:
+  description: Authentication succeeded.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/auth.yaml#/AuthTokensResponse
+UserCreated:
+  description: User created successfully.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/user.yaml#/UserResponse
+BadRequest:
+  description: Malformed request payload.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/ErrorResponse
+      example:
+        message: malformed request payload
+ValidationError:
+  description: Request payload failed validation rules.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/ValidationErrorResponse
+      example:
+        message: request validation failed
+        errors:
+          email: email must be a valid email address
+          otp: code is required
+Unauthorized:
+  description: Authentication failed or token is invalid.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/AuthenticationErrorResponse
+      example:
+        message: invalid_token
+Conflict:
+  description: Resource already exists.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/ErrorResponse
+      example:
+        message: resource already exists
+InternalServerError:
+  description: Unexpected server-side failure.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/ErrorResponse
+      example:
+        message: unexpected server error
+Accepted:
+  description: Request accepted for asynchronous processing.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/common.yaml#/EmptyResponse

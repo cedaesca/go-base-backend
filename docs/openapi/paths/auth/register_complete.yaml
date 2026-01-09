@@ -1,0 +1,24 @@
+post:
+  summary: Complete the registration flow.
+  description: Validates the OTP, creates the user profile, and returns the
+    public user representation.
+  operationId: completeRegistration
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/auth.yaml#/CompleteRegistrationRequest
+  responses:
+    "201":
+      $ref: ../../components/responses/index.yaml#/UserCreated
+    "400":
+      $ref: ../../components/responses/index.yaml#/ValidationError
+    "401":
+      $ref: ../../components/responses/index.yaml#/Unauthorized
+    "409":
+      $ref: ../../components/responses/index.yaml#/Conflict
+    "500":
+      $ref: ../../components/responses/index.yaml#/InternalServerError

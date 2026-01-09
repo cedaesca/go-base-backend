@@ -1,0 +1,22 @@
+post:
+  summary: Exchange a refresh token for a new access token.
+  description: Issues a fresh pair of access/refresh tokens if the submitted
+    refresh token is valid and has not expired or been revoked.
+  operationId: refreshAccessToken
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/auth.yaml#/RefreshAccessTokenRequest
+  responses:
+    "200":
+      $ref: ../../components/responses/index.yaml#/AuthTokensSuccess
+    "400":
+      $ref: ../../components/responses/index.yaml#/ValidationError
+    "401":
+      $ref: ../../components/responses/index.yaml#/Unauthorized
+    "500":
+      $ref: ../../components/responses/index.yaml#/InternalServerError

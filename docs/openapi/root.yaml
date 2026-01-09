@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Bodibly API
+  version: 0.1.0
+  description: |
+    Internal OpenAPI specification for the Bodibly backend. Keep this document
+    in sync with the handlers inside the `internal` tree to guarantee that
+    developer tooling (Swagger UI, client generators, monitors) stays up to date.
+  contact:
+    name: Bodibly Platform Team
+    email: platform@bodibly.com
+    url: https://www.bodibly.com
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+  - url: https://api.bodibly.local
+    description: Example remote environment (update as needed)
+tags:
+  - name: Auth
+    description: Endpoints responsible for authentication, registration, and
+      access token lifecycle management.
+paths:
+  /auth/login:
+    $ref: ./paths/auth/login.yaml
+  /auth/refresh:
+    $ref: ./paths/auth/refresh.yaml
+  /auth/register/start:
+    $ref: ./paths/auth/register_start.yaml
+  /auth/register/complete:
+    $ref: ./paths/auth/register_complete.yaml
+components:
+  schemas:
+    $ref: ./components/schemas/index.yaml
+  securitySchemes:
+    $ref: ./components/security/bearer.yaml
